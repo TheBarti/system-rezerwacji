@@ -8,6 +8,10 @@ Program konsolowy napisany obiektowo w języku C#, umożliwiający obsługę pro
 - `wydarzenia.txt` – plik tekstowy tworzony automatycznie przy zapisywaniu danych.
 - `README.md` – dokumentacja projektu.
 
+## Informacje o autorze i wykonaniu
+- Bartosz Malik
+- 02.12.2026
+- 
 ## Instrukcja uruchomienia
 ### W konsoli (wymagany .NET SDK):
 ```bash
