@@ -59,16 +59,40 @@ class SystemRezerwacji
 {
     private List<Wydarzenie> wydarzenia = new List<Wydarzenie>();
 
-    public void DodajWydarzenie(string nazwa, string data, int miejsca)
+public void DodajWydarzenie(string nazwa, string data, int miejsca)
+{
+    if (string.IsNullOrWhiteSpace(nazwa) || string.IsNullOrWhiteSpace(data))
     {
-        if (miejsca <= 0)
-        {
-            Console.WriteLine("Liczba miejsc musi być dodatnia.");
-            return;
-        }
-        wydarzenia.Add(new Wydarzenie(nazwa, data, miejsca));
-        Console.WriteLine($"Dodano wydarzenie: {nazwa}");
+        Console.WriteLine("Nazwa wydarzenia oraz data nie mogą być puste.");
+        return;
     }
+    if (nazwa.Contains(';') || data.Contains(';'))
+    {
+        Console.WriteLine("Nazwa oraz data nie mogą zawierać znaku średnika (;).");
+        return;
+    }
+    if (Wyszukaj(nazwa) != null)
+    {
+        Console.WriteLine("Wydarzenie o tej nazwie już istnieje.");
+        return;
+    }
+    if (miejsca <= 0)
+    {
+        Console.WriteLine("Liczba miejsc musi być dodatnia.");
+        return;
+    }
+
+    wydarzenia.Add(new Wydarzenie(nazwa.Trim(), data.Trim(), miejsca));
+    Console.WriteLine($"Dodano wydarzenie: {nazwa.Trim()}");
+}
+
+public Wydarzenie Wyszukaj(string nazwa)
+{
+    if (string.IsNullOrWhiteSpace(nazwa))
+        return null;
+
+    return wydarzenia.Find(w => w.Nazwa.Equals(nazwa.Trim(), StringComparison.OrdinalIgnoreCase));
+}
 
     public void WyswietlWydarzenia()
     {
