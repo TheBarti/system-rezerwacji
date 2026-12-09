@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -59,40 +59,40 @@ class SystemRezerwacji
 {
     private List<Wydarzenie> wydarzenia = new List<Wydarzenie>();
 
-public void DodajWydarzenie(string nazwa, string data, int miejsca)
-{
-    if (string.IsNullOrWhiteSpace(nazwa) || string.IsNullOrWhiteSpace(data))
+    public void DodajWydarzenie(string? nazwa, string? data, int miejsca)
     {
-        Console.WriteLine("Nazwa wydarzenia oraz data nie mogą być puste.");
-        return;
-    }
-    if (nazwa.Contains(';') || data.Contains(';'))
-    {
-        Console.WriteLine("Nazwa oraz data nie mogą zawierać znaku średnika (;).");
-        return;
-    }
-    if (Wyszukaj(nazwa) != null)
-    {
-        Console.WriteLine("Wydarzenie o tej nazwie już istnieje.");
-        return;
-    }
-    if (miejsca <= 0)
-    {
-        Console.WriteLine("Liczba miejsc musi być dodatnia.");
-        return;
+        if (string.IsNullOrWhiteSpace(nazwa) || string.IsNullOrWhiteSpace(data))
+        {
+            Console.WriteLine("Nazwa wydarzenia oraz data nie mogą być puste.");
+            return;
+        }
+        if (nazwa.Contains(';') || data.Contains(';'))
+        {
+            Console.WriteLine("Nazwa oraz data nie mogą zawierać znaku średnika (;).");
+            return;
+        }
+        if (Wyszukaj(nazwa) != null)
+        {
+            Console.WriteLine("Wydarzenie o tej nazwie już istnieje.");
+            return;
+        }
+        if (miejsca <= 0)
+        {
+            Console.WriteLine("Liczba miejsc musi być dodatnia.");
+            return;
+        }
+
+        wydarzenia.Add(new Wydarzenie(nazwa.Trim(), data.Trim(), miejsca));
+        Console.WriteLine($"Dodano wydarzenie: {nazwa.Trim()}");
     }
 
-    wydarzenia.Add(new Wydarzenie(nazwa.Trim(), data.Trim(), miejsca));
-    Console.WriteLine($"Dodano wydarzenie: {nazwa.Trim()}");
-}
+    public Wydarzenie? Wyszukaj(string? nazwa)
+    {
+        if (string.IsNullOrWhiteSpace(nazwa))
+            return null;
 
-public Wydarzenie Wyszukaj(string nazwa)
-{
-    if (string.IsNullOrWhiteSpace(nazwa))
-        return null;
-
-    return wydarzenia.Find(w => w.Nazwa.Equals(nazwa.Trim(), StringComparison.OrdinalIgnoreCase));
-}
+        return wydarzenia.Find(w => w.Nazwa.Equals(nazwa.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
 
     public void WyswietlWydarzenia()
     {
@@ -104,9 +104,6 @@ public Wydarzenie Wyszukaj(string nazwa)
         for (int i = 0; i < wydarzenia.Count; i++)
             Console.WriteLine($"{i + 1}. {wydarzenia[i].PobierzInfo()}");
     }
-
-    public Wydarzenie Wyszukaj(string nazwa) =>
-        wydarzenia.Find(w => w.Nazwa.Equals(nazwa, StringComparison.OrdinalIgnoreCase));
 
     public void ZapiszDoPliku(string sciezka)
     {
@@ -183,9 +180,9 @@ class Program
             {
                 case 1:
                     Console.Write("Nazwa wydarzenia: ");
-                    string nazwa = Console.ReadLine();
+                    string? nazwa = Console.ReadLine();
                     Console.Write("Data (np. 2026-05-20): ");
-                    string data = Console.ReadLine();
+                    string? data = Console.ReadLine();
                     Console.Write("Liczba miejsc: ");
                     int miejsca = WczytajLiczbe();
                     system.DodajWydarzenie(nazwa, data, miejsca);
